@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My To-Do List</title>
+<style>
+body{font-family:Arial;background:#1a1a2e;color:white;text-align:center;padding:20px}
+h1{color:#ff9f43}
+input{padding:12px;width:250px;border-radius:8px;border:none}
+button{padding:12px 18px;background:#ff9f43;border:none;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+ul{list-style:none;padding:0;max-width:400px;margin:20px auto}
+li{background:white;color:black;padding:12px;margin:8px;border-radius:8px;display:flex;justify-content:space-between}
+.done{text-decoration:line-through;color:grey}
+.del{background:red;padding:5px 10px}
+</style>
+</head>
+<body>
+<h1>📝 My To-Do List</h1>
+<input id="task" placeholder="Aaj kya karna hai?">
+<button onclick="addTask()">ADD +</button>
+<ul id="list"></ul>
+<script>
+function addTask(){
+  let t=document.getElementById("task").value;
+  if(t==""){alert("Pehle kuch likho!");return;}
+  let li=document.createElement("li");
+  li.innerHTML=`<span onclick="this.classList.toggle('done')">${t}</span> <button class='del' onclick='this.parentElement.remove()'>X</button>`;
+  document.getElementById("list").appendChild(li);
+  document.getElementById("task").value="";
+}
+</script>
+</body>
+</html>
